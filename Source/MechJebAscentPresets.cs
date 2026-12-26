@@ -21,6 +21,7 @@ namespace MechJebAscentPresets
 
         public double desiredOrbitAltitude = 150000.0;
         public double desiredApoapsis = 150000.0;
+        public bool attachAltFlag = false;
         public double desiredAttachAlt = 110000.0;
         public double desiredInclination = 0.0;
 
@@ -64,6 +65,7 @@ namespace MechJebAscentPresets
 
             n.AddValue("desiredOrbitAltitude", desiredOrbitAltitude.ToString("R", CultureInfo.InvariantCulture));
             n.AddValue("desiredApoapsis", desiredApoapsis.ToString("R", CultureInfo.InvariantCulture));
+            n.AddValue("attachAltFlag", attachAltFlag);
             n.AddValue("desiredAttachAlt", desiredAttachAlt.ToString("R", CultureInfo.InvariantCulture));
             n.AddValue("desiredInclination", desiredInclination.ToString("R", CultureInfo.InvariantCulture));
 
@@ -109,6 +111,7 @@ namespace MechJebAscentPresets
 
             p.desiredOrbitAltitude = ReadDouble(n, "desiredOrbitAltitude", p.desiredOrbitAltitude);
             p.desiredApoapsis = ReadDouble(n, "desiredApoapsis", p.desiredApoapsis);
+            p.attachAltFlag = ReadBool(n, "attachAltFlag", p.attachAltFlag);
             p.desiredAttachAlt = ReadDouble(n, "desiredAttachAlt", p.desiredAttachAlt);
             p.desiredInclination = ReadDouble(n, "desiredInclination", p.desiredInclination);
 
@@ -351,8 +354,9 @@ namespace MechJebAscentPresets
                     verticalRoll = 270,
                     turnRoll = 180,
                     rollAltitude = 200,
-                    desiredOrbitAltitude = 50000,
-                    desiredApoapsis = 150000,
+                    desiredOrbitAltitude = 60000,
+                    desiredApoapsis = 200000,
+                    attachAltFlag = true,
                     desiredAttachAlt = 110000,
                     desiredInclination = 0,
                     skipCircularization = true,
@@ -361,7 +365,7 @@ namespace MechJebAscentPresets
                     limitAoA = true,
                     maxAoA = 5,
                     pitchStartVelocity = 50,
-                    pitchRate = 0.5,
+                    pitchRate = 0.55,
                     limitQaEnabled = true,
                     limitQa = 2000,
                     stagingTriggerFlag = true,
@@ -373,14 +377,15 @@ namespace MechJebAscentPresets
                 new AscentPreset
                 {
                     name = "OV-100 空间站任务 (50°倾角 / PVG)",
-                    description = "莫比乌斯号空间站交会：50×300 km 倾角 50° MECO",
+                    description = "莫比乌斯号空间站交会：60×300 km 倾角 50° MECO",
                     ascentType = 1,
                     forceRoll = true,
                     verticalRoll = 270,
                     turnRoll = 180,
                     rollAltitude = 200,
-                    desiredOrbitAltitude = 50000,
+                    desiredOrbitAltitude = 60000,
                     desiredApoapsis = 300000,
+                    attachAltFlag = true,
                     desiredAttachAlt = 110000,
                     desiredInclination = 50,
                     skipCircularization = true,
@@ -389,7 +394,7 @@ namespace MechJebAscentPresets
                     limitAoA = true,
                     maxAoA = 5,
                     pitchStartVelocity = 50,
-                    pitchRate = 0.5,
+                    pitchRate = 0.55,
                     limitQaEnabled = true,
                     limitQa = 2000,
                     stagingTriggerFlag = true,
@@ -545,6 +550,7 @@ namespace MechJebAscentPresets
 
             s.DesiredOrbitAltitude.Val = p.desiredOrbitAltitude;
             s.DesiredApoapsis.Val = p.desiredApoapsis;
+            s.AttachAltFlag = p.attachAltFlag;
             s.DesiredAttachAlt.Val = p.desiredAttachAlt;
             s.DesiredInclination.Val = p.desiredInclination;
 
@@ -597,6 +603,7 @@ namespace MechJebAscentPresets
                 rollAltitude = s.RollAltitude.Val,
                 desiredOrbitAltitude = s.DesiredOrbitAltitude.Val,
                 desiredApoapsis = s.DesiredApoapsis.Val,
+                attachAltFlag = s.AttachAltFlag,
                 desiredAttachAlt = s.DesiredAttachAlt.Val,
                 desiredInclination = s.DesiredInclination.Val,
                 skipCircularization = s.SkipCircularization,
